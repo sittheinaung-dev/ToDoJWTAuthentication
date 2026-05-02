@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoJWTAuthentication.Database", "ToDoJWTAuthentication.Database\ToDoJWTAuthentication.Database.csproj", "{F08483E5-2F1A-4604-9857-E8BFF84440A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoJWTAuthentication.Domain", "ToDoJWTAuthentication.Domain\ToDoJWTAuthentication.Domain.csproj", "{9AB5C182-5FBA-44E6-BB61-7BAC982C5281}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToDoJWTAuthentication.WebApi", "ToDoJWTAuthentication.WebApi\ToDoJWTAuthentication.WebApi.csproj", "{2CF0728B-F3E3-4ECB-909E-AB64810C3A32}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F08483E5-2F1A-4604-9857-E8BFF84440A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F08483E5-2F1A-4604-9857-E8BFF84440A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F08483E5-2F1A-4604-9857-E8BFF84440A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F08483E5-2F1A-4604-9857-E8BFF84440A1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9AB5C182-5FBA-44E6-BB61-7BAC982C5281}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9AB5C182-5FBA-44E6-BB61-7BAC982C5281}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AB5C182-5FBA-44E6-BB61-7BAC982C5281}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9AB5C182-5FBA-44E6-BB61-7BAC982C5281}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2CF0728B-F3E3-4ECB-909E-AB64810C3A32}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2CF0728B-F3E3-4ECB-909E-AB64810C3A32}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2CF0728B-F3E3-4ECB-909E-AB64810C3A32}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2CF0728B-F3E3-4ECB-909E-AB64810C3A32}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C87B94C8-C039-4227-946F-BF4A0CDF0D4A}
+	EndGlobalSection
+EndGlobal

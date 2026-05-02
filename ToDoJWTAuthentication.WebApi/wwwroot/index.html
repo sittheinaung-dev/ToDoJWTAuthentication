@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Auth Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            background: var(--card);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid #334155;
+        }
+        h1 { text-align: center; margin-bottom: 2rem; font-weight: 600; letter-spacing: -0.025em; }
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.875rem; }
+        input {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        input:focus { outline: none; border-color: var(--primary); }
+        button {
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: 0.75rem;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        button:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .status { margin-top: 1.5rem; padding: 1rem; border-radius: 0.75rem; display: none; font-size: 0.875rem; }
+        .success { background: #064e3b; color: #34d399; border: 1px solid #065f46; }
+        .error { background: #450a0a; color: #f87171; border: 1px solid #7f1d1d; }
+        #todo-list { margin-top: 2rem; display: none; padding-top: 1.5rem; border-top: 1px solid #334155; }
+        ul { list-style: none; padding: 0; margin-top: 1rem; }
+        li { 
+            padding: 1rem; 
+            background: #0f172a; 
+            border-radius: 0.75rem; 
+            margin-bottom: 0.75rem;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .badge { font-size: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 0.5rem; background: #334155; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JWT Auth UI (v2)</h1>
+        
+        <div id="login-form">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="username" value="admin">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" value="password">
+            </div>
+            <button onclick="login()">Sign In</button>
+        </div>
+
+        <div id="auth-success" style="display:none;">
+            <div class="status success" style="display:block; margin-bottom: 1.5rem;">
+                <strong>Logged In Successfully!</strong><br>
+                <small id="token-preview" style="display:block; margin-top:0.5rem; opacity: 0.7; word-break: break-all;"></small>
+            </div>
+            <button onclick="getTodos()">Load My Protected Todos</button>
+            <button onclick="logout()" style="margin-top: 0.75rem; background: #334155;">Logout</button>
+        </div>
+
+        <div id="status-msg" class="status"></div>
+
+        <div id="todo-list">
+            <h3 style="margin:0; font-size: 1.125rem;">My To-Do Items</h3>
+            <ul id="items"></ul>
+        </div>
+    </div>
+
+    <script>
+        let token = '';
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const msg = document.getElementById('status-msg');
+
+            msg.style.display = 'none';
+
+            try {
+                const response = await fetch('/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    token = data.accessToken;
+                    document.getElementById('login-form').style.display = 'none';
+                    document.getElementById('auth-success').style.display = 'block';
+                    document.getElementById('token-preview').innerText = 'Token: ' + token.substring(0, 30) + '...';
+                } else {
+                    const error = await response.text();
+                    msg.className = 'status error';
+                    msg.innerText = 'Login Failed: ' + (error || 'Invalid credentials');
+                    msg.style.display = 'block';
+                }
+            } catch (err) {
+                msg.className = 'status error';
+                msg.innerText = 'Connection Error: ' + err.message;
+                msg.style.display = 'block';
+            }
+        }
+
+        async function getTodos() {
+            const list = document.getElementById('todo-list');
+            const itemsUl = document.getElementById('items');
+
+            try {
+                console.log('Fetching: /api/todo');
+                const response = await fetch('/api/todo', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                console.log('Response status:', response.status);
+
+                if (response.ok) {
+                    const data = await response.json();
+                    itemsUl.innerHTML = data.map(i => `
+                        <li>
+                            <span>${i.title}</span> 
+                            <span class="badge" style="color: ${i.isDone ? '#34d399' : '#fbbf24'}">
+                                ${i.isDone ? 'Completed' : 'Pending'}
+                            </span>
+                        </li>
+                    `).join('') || '<li class="text-muted">No items found for this user.</li>';
+                    list.style.display = 'block';
+                } else {
+                    alert('Session expired or unauthorized: ' + response.status);
+                    logout();
+                }
+            } catch (err) {
+                alert('Error fetching data: ' + err.message);
+            }
+        }
+
+        function logout() {
+            token = '';
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('auth-success').style.display = 'none';
+            document.getElementById('todo-list').style.display = 'none';
+            document.getElementById('status-msg').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
